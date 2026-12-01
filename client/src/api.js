@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_BASE_URL = 'https://rest-country-api-czr2.onrender.com/api/countries';
+const API_BASE_URL = '/api/countries';
 
 export const fetchCountries = async () => {
     try {
@@ -14,7 +14,7 @@ export const fetchCountries = async () => {
 
 export const fetchCountryDetails = async (name) => {
     try {
-        const response = await axios.get(`${API_BASE_URL}/${name}`);
+        const response = await axios.get(`${API_BASE_URL}/${encodeURIComponent(name)}`);
         return response.data;
     } catch (error) {
         console.error(`API Error fetching country details for ${name}:`, error);
