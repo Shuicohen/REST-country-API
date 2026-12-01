@@ -1,0 +1,10 @@
+{
+  "installCommand": "cd client && npm install",
+  "buildCommand": "cd client && npm run build",
+  "outputDirectory": "client/dist",
+  "rewrites": [
+    { "source": "/api/countries", "destination": "/api/countries" },
+    { "source": "/api/countries/:name", "destination": "/api/countries/:name" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
+}
